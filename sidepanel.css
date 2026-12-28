@@ -1,0 +1,576 @@
+@font-face {
+  font-family: Geist;
+  src: url("fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+}
+
+/* Animated by the scroll position, to fade the edge content scrolls under. */
+@property --fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+:root {
+  color-scheme: dark;
+  interpolate-size: allow-keywords;
+  --bg: #000;
+  --surface: #121214;
+  --raised: #1c1c1f;
+  --text: #f5f5f6;
+  --muted: #92929c;
+  --page-one: #4ade80;
+  --warn: #fbbf24;
+  --error: #f87171;
+  --gutter: 20px;
+  --ease: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: var(--text);
+  color: var(--bg);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-width: 280px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 Geist, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+button,
+summary,
+select {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+textarea:focus-visible,
+input:focus-visible {
+  outline: 0;
+}
+
+::placeholder {
+  color: #7d7d87;
+}
+
+ol {
+  list-style: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Screens: each one shows only what that step needs */
+
+main,
+#back-btn,
+.link,
+footer > * {
+  display: none;
+}
+
+[data-screen="home"] #home,
+[data-screen="results"] #results,
+[data-screen="brands"] #brands,
+[data-screen="history"] #history {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+body:not([data-screen="home"]):not([data-run="running"]) #back-btn,
+[data-screen="home"] header .link,
+[data-screen="history"] #clear-history-btn:not(.hidden),
+[data-screen="results"] #status-banner,
+[data-screen="home"] #status-banner,
+[data-screen="home"] #check-btn,
+[data-screen="results"][data-run="running"] :is(#progress, #stop-btn),
+[data-screen="results"][data-run="halted"] :is(#resume-btn, #open-btn, #copy-btn),
+[data-screen="results"][data-run="done"] :is(#copy-btn, #copy-full-btn) {
+  display: block;
+}
+
+[data-screen="home"] #options {
+  display: flex;
+}
+
+[data-screen="brands"] footer,
+[data-screen="history"] footer {
+  display: none;
+}
+
+/* Header */
+
+header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  padding: 18px var(--gutter) 14px;
+}
+
+h1 {
+  flex: 1;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#back-btn {
+  margin: -7px -4px -7px -7px;
+  padding: 7px;
+  border-radius: 10px;
+}
+
+#back-btn:hover {
+  background: var(--raised);
+}
+
+.link {
+  color: var(--muted);
+  font-size: 13px;
+  transition: color var(--ease);
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+/* Scrolling: only lists scroll. The bar is slim and shows on hover. */
+
+.scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  min-height: 40px;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background: transparent content-box;
+}
+
+.scroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgb(255 255 255 / 0.2);
+}
+
+.scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(255 255 255 / 0.4);
+}
+
+.fade {
+  mask-image: linear-gradient(to top, transparent, #000 var(--fade));
+  animation: fade-edge linear both;
+  animation-timeline: scroll(self);
+}
+
+@keyframes fade-edge {
+  0%,
+  92% {
+    --fade: 48px;
+  }
+  100% {
+    --fade: 0px;
+  }
+}
+
+/* Home */
+
+#query-form {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+#query-input {
+  flex: 1;
+  padding: 6px var(--gutter);
+  resize: none;
+  font-size: 16px;
+  line-height: 28px;
+}
+
+#options {
+  gap: 20px;
+}
+
+select {
+  color: var(--muted);
+  font-size: 13px;
+  transition: color var(--ease);
+}
+
+select:hover {
+  color: var(--text);
+}
+
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  select {
+    align-items: center;
+    gap: 7px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  select:hover,
+  select:active {
+    background: none;
+  }
+
+  select::picker-icon {
+    content: "";
+    width: 5px;
+    height: 5px;
+    margin-bottom: 3px;
+    border: solid currentColor;
+    border-width: 0 1.4px 1.4px 0;
+    rotate: 45deg;
+  }
+
+  ::picker(select) {
+    margin-block: 8px;
+    padding: 5px;
+    background: var(--raised);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.6);
+  }
+
+  option {
+    padding: 8px 12px;
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  option:hover,
+  option:focus-visible {
+    background: rgb(255 255 255 / 0.08);
+    outline: 0;
+  }
+
+  option::checkmark {
+    order: 1;
+    margin-left: auto;
+  }
+}
+
+/* Footer: one main action at a time */
+
+footer {
+  display: grid;
+  flex: none;
+  gap: 14px;
+  padding: 14px var(--gutter) 20px;
+}
+
+#status-banner {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#status-banner:empty {
+  display: none !important;
+}
+
+#status-banner.warn {
+  color: var(--warn);
+}
+
+.btn {
+  height: 44px;
+  background: var(--raised);
+  border-radius: 12px;
+  font-weight: 500;
+  transition: background var(--ease), scale var(--ease);
+}
+
+.btn:hover {
+  background: #2a2a2e;
+}
+
+.btn:active {
+  scale: 0.985;
+}
+
+.primary,
+[data-run="done"] #copy-btn {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.primary:hover,
+[data-run="done"] #copy-btn:hover {
+  background: #d6d6da;
+}
+
+[data-run="halted"] #copy-btn {
+  height: auto;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+[data-run="halted"] #copy-btn:hover {
+  color: var(--text);
+}
+
+progress {
+  width: 100%;
+  height: 3px;
+  appearance: none;
+  border: 0;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--raised);
+  border-radius: 3px;
+}
+
+progress::-webkit-progress-value {
+  background: var(--text);
+  border-radius: 3px;
+  transition: inline-size 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Rows: something on the left, one value on the right */
+
+#brand {
+  align-self: flex-end;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin: 0 var(--gutter) 6px;
+}
+
+#results-scroll,
+#domain-list,
+#history-list {
+  flex: 1;
+  min-height: 0;
+  padding: 0 2px 0 12px;
+  scrollbar-gutter: stable;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px;
+  border-radius: 12px;
+  text-align: left;
+  transition: background var(--ease);
+}
+
+.row:is(summary, button):hover {
+  background: var(--surface);
+}
+
+.row > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.value {
+  flex: none;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.value.page-one {
+  color: var(--page-one);
+}
+
+.value.quiet {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.url {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.url:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* One query of a list; opens to show every brand */
+
+.query summary {
+  list-style: none;
+}
+
+.query summary:focus-visible {
+  outline-offset: -2px;
+}
+
+.query[open] {
+  margin-block: 6px;
+  background: var(--surface);
+  border-radius: 14px;
+}
+
+.query[open] summary {
+  font-weight: 600;
+}
+
+.query[open] summary .value {
+  visibility: hidden;
+}
+
+.query::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 240ms cubic-bezier(0.2, 0.8, 0.2, 1), content-visibility 240ms allow-discrete;
+}
+
+.query[open]::details-content {
+  height: auto;
+}
+
+.query.waiting summary {
+  color: var(--muted);
+}
+
+.problem {
+  padding: 0 8px 12px;
+  color: var(--warn);
+  font-size: 13px;
+}
+
+.pulse {
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--page-one);
+  animation: pulse 900ms ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.2;
+  }
+}
+
+/* Brands and history */
+
+#domain-input {
+  width: calc(100% - 2 * var(--gutter));
+  height: 44px;
+  margin: 0 var(--gutter) 10px;
+  padding: 0 14px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+
+#domain-input:focus {
+  background: var(--raised);
+}
+
+#domain-error {
+  padding: 0 var(--gutter) 8px;
+  color: var(--error);
+  font-size: 13px;
+}
+
+.brand button {
+  padding: 5px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.brand button:hover {
+  background: var(--raised);
+  color: var(--error);
+}
+
+#history-list:empty::before {
+  content: "Your last 20 checks will be kept here.";
+  display: block;
+  padding: 8px;
+  color: var(--muted);
+}
+
+#clear-history-btn {
+  align-self: center;
+  padding: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::details-content,
+  ::-webkit-progress-value {
+    transition: none !important;
+  }
+
+  .pulse {
+    animation: none;
+  }
+}

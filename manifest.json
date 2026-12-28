@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "SERP Rank Tracker",
+  "version": "3.1.0",
+  "description": "Check one query or a whole list, see all Google results on one page, and copy the rank and URL of each tracked domain into Sheets.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs",
+    "scripting",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://www.google.com/*",
+    "https://www.google.co.in/*",
+    "https://www.google.co.uk/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Open SERP Rank Tracker"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

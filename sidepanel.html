@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERP Rank Tracker</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<!-- data-screen: home, results, brands or history. data-run: running, halted or done. -->
+<body data-screen="home" data-run="done">
+  <svg class="hidden">
+    <symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3.5m4-4.25L3.25 8l4.25 4.25" /></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="m4.5 4.5 7 7m0-7-7 7" /></symbol>
+  </svg>
+
+  <header>
+    <button type="button" id="back-btn" aria-label="Back to queries" title="Back to queries"><svg class="icon"><use href="#i-back" /></svg></button>
+    <h1 id="title">Queries</h1>
+    <button type="button" id="history-link" class="link">History</button>
+    <button type="button" id="brands-link" class="link">Brands</button>
+  </header>
+
+  <main id="home">
+    <form id="query-form">
+      <textarea id="query-input" class="scroll" placeholder="Paste your queries here, one per line" aria-label="Google queries, one per line" autocomplete="off" spellcheck="false"></textarea>
+    </form>
+  </main>
+
+  <main id="results">
+    <select id="brand" aria-label="Brand to show ranks for"></select>
+    <div id="results-scroll" class="scroll fade"></div>
+  </main>
+
+  <main id="brands">
+    <form id="domain-form">
+      <input type="text" id="domain-input" placeholder="Add a domain, like brand.com" aria-label="Domain to track" autocomplete="off" />
+    </form>
+    <p id="domain-error" class="hidden" role="alert"></p>
+    <ol id="domain-list" class="scroll fade"></ol>
+  </main>
+
+  <main id="history">
+    <div id="history-list" class="scroll fade"></div>
+    <button type="button" id="clear-history-btn" class="link">Clear history</button>
+  </main>
+
+  <footer>
+    <div id="options">
+      <select id="max-pages" aria-label="Google pages to load for each query">
+        <button><selectedcontent></selectedcontent></button>
+        <option value="1">1 page</option>
+        <option value="3">3 pages</option>
+        <option value="5">5 pages</option>
+        <option value="10" selected>10 pages</option>
+      </select>
+      <select id="pause" aria-label="Random wait between queries">
+        <button><selectedcontent></selectedcontent></button>
+        <option value="10-30">Wait 10–30s</option>
+        <option value="30-90" selected>Wait 30–90s</option>
+        <option value="120-300">Wait 2–5 min</option>
+      </select>
+    </div>
+    <progress id="progress" aria-label="Progress"></progress>
+    <p id="status-banner" role="status"></p>
+    <button type="submit" form="query-form" id="check-btn" class="btn primary">Check</button>
+    <button type="button" id="stop-btn" class="btn">Stop</button>
+    <button type="button" id="open-btn" class="btn">Open blocked page</button>
+    <button type="button" id="resume-btn" class="btn primary">Continue</button>
+    <button type="button" id="copy-btn" class="btn">Copy for Sheets</button>
+    <button type="button" id="copy-full-btn" class="link"></button>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
